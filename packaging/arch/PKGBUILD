@@ -1,0 +1,29 @@
+# Maintainer: VOXFORGE contributors
+# Build from the project root:  cd packaging/arch && makepkg -si
+pkgname=voxforge
+pkgver=0.1.0
+pkgrel=1
+pkgdesc="Soundboard and virtual microphone for PipeWire (noise reduction, gate, compressor)"
+arch=('x86_64')
+license=('MIT')
+depends=('pipewire' 'wireplumber' 'webkit2gtk-4.1' 'gtk3' 'dbus' 'xdg-desktop-portal')
+makedepends=('rust' 'cargo' 'nodejs' 'npm' 'clang' 'pkgconf')
+optdepends=('xdg-desktop-portal-kde: global hotkeys on KDE Plasma'
+            'xdg-desktop-portal-gnome: global hotkeys on GNOME 48+'
+            'xdg-desktop-portal-hyprland: global hotkeys on Hyprland')
+_root="$startdir/../.."
+
+build() {
+  cd "$_root"
+  npm ci
+  npx tauri build --no-bundle
+}
+
+package() {
+  cd "$_root"
+  install -Dm755 src-tauri/target/release/voxforge "$pkgdir/usr/bin/voxforge"
+  install -Dm644 packaging/dev.voxforge.VoxForge.desktop "$pkgdir/usr/share/applications/dev.voxforge.VoxForge.desktop"
+  install -Dm644 src-tauri/icons/128x128.png "$pkgdir/usr/share/icons/hicolor/128x128/apps/voxforge.png"
+  install -Dm644 src-tauri/icons/icon.png "$pkgdir/usr/share/icons/hicolor/512x512/apps/voxforge.png"
+  install -Dm644 src/assets/logo.svg "$pkgdir/usr/share/icons/hicolor/scalable/apps/voxforge.svg"
+}

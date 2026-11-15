@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=VOXFORGE
+GenericName=Soundboard y micrófono virtual
+Comment=Mezcla tu micrófono procesado con un soundboard y publícalo como micrófono virtual de PipeWire
+Exec=voxforge
+Icon=voxforge
+Terminal=false
+Categories=AudioVideo;Audio;Mixer;
+Keywords=soundboard;microphone;pipewire;discord;obs;streaming;
+StartupWMClass=voxforge
